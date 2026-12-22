@@ -16,6 +16,13 @@ from pydreamplet.creative import (
 )
 
 
+def approx_points(
+    points: list[tuple[float, float]], abs: float | None = None
+) -> list[pytest.Approx[tuple[float, float]]]:
+    """Compare a list of (x, y) points with a tolerance on each coordinate."""
+    return [pytest.approx(point, abs=abs) for point in points]
+
+
 def test_grid_points_fill_rectangular_area_by_rows():
     assert [point.xy for point in grid_points(3, 2, 20, 10)] == [
         (0.0, 0.0),
@@ -46,7 +53,7 @@ def test_grid_points_jitter_is_deterministic_with_seed():
 def test_random_points_are_deterministic_with_seed():
     points = random_points(3, 10, 5, seed=3)
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [
             (2.3796462709189137, 2.721146126479759),
             (3.6995516654807927, 3.019600192980972),
@@ -58,7 +65,7 @@ def test_random_points_are_deterministic_with_seed():
 def test_circle_points_distribute_points_around_radius():
     points = circle_points(4, 10)
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [
             (10.0, 0.0),
             (0.0, 10.0),
@@ -72,7 +79,7 @@ def test_circle_points_distribute_points_around_radius():
 def test_circle_points_can_include_arc_endpoint():
     points = circle_points(3, 10, start_angle=0, end_angle=180, include_endpoint=True)
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [(10.0, 0.0), (0.0, 10.0), (-10.0, 0.0)],
         abs=1e-12,
     )
@@ -103,7 +110,7 @@ def test_noise_points_pair_grid_points_with_simplex_values():
 def test_wave_points_generate_sine_pattern():
     points = wave_points(5, 40, amplitude=10, frequency=1)
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [(0.0, 0.0), (10.0, 10.0), (20.0, 0.0), (30.0, -10.0), (40.0, 0.0)]
     )
 
@@ -111,7 +118,7 @@ def test_wave_points_generate_sine_pattern():
 def test_spiral_points_generate_archimedean_spiral():
     points = spiral_points(5, end_radius=20, turns=1)
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [(0.0, 0.0), (0.0, 5.0), (-10.0, 0.0), (0.0, -15.0), (20.0, 0.0)]
     )
 
@@ -127,7 +134,7 @@ def test_lissajous_points_generate_parametric_curve():
         include_endpoint=True,
     )
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [(0.0, 0.0), (10.0, 0.0), (0.0, 0.0), (-10.0, 0.0), (0.0, 0.0)]
     )
 
@@ -135,7 +142,7 @@ def test_lissajous_points_generate_parametric_curve():
 def test_phyllotaxis_points_generate_radial_distribution():
     points = phyllotaxis_points(5, spacing=4, angle=90)
 
-    assert [point.xy for point in points] == pytest.approx(
+    assert [point.xy for point in points] == approx_points(
         [
             (0.0, 0.0),
             (0.0, 4.0),
@@ -190,7 +197,7 @@ def test_hex_tiles_generate_pointy_offset_grid():
         (2, 1, 0),
         (3, 1, 1),
     ]
-    assert [tile.center.xy for tile in tiles] == pytest.approx(
+    assert [tile.center.xy for tile in tiles] == approx_points(
         [
             (0.0, 0.0),
             (17.32050807568877, 0.0),
@@ -213,7 +220,7 @@ def test_hex_tiles_generate_pointy_offset_grid():
 def test_hex_tiles_generate_flat_offset_grid():
     tiles = hex_tiles(2, 2, 10, orientation="flat")
 
-    assert [tile.center.xy for tile in tiles] == pytest.approx(
+    assert [tile.center.xy for tile in tiles] == approx_points(
         [
             (0.0, 0.0),
             (15.0, 8.660254037844386),
