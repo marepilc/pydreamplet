@@ -127,6 +127,7 @@ from pydreamplet.utils import calculate_ticks
 
 assert calculate_ticks(0, 42986, 5) == [0, 10000, 20000, 30000, 40000]
 assert calculate_ticks(0, 1, 5) == [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+assert calculate_ticks(0, 9e-12, 5) == [0, 2e-12, 4e-12, 6e-12, 8e-12]
 assert calculate_ticks(0, 42986, 3, below_max=False) == [0, 20000, 40000, 60000]
 ```
 

@@ -3,6 +3,13 @@
 All notable changes for pyDreamplet 2.x are tracked here while the `version-2`
 branch is in progress.
 
+## Unreleased
+
+### Fixed
+
+- `calculate_ticks()` now preserves distinct tick values for steps smaller
+  than `1e-10` instead of rounding them to the same value.
+
 ## 2.2.1
 
 ### Fixed

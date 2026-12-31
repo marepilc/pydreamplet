@@ -74,7 +74,8 @@ def calculate_ticks(
     raw_step = range_span / num_ticks
 
     # Get order of magnitude
-    magnitude = 10 ** floor(log10(raw_step))
+    exponent = floor(log10(raw_step))
+    magnitude = 10 ** exponent
 
     # Initialize step before the loop
     step = magnitude  # Default value
@@ -96,8 +97,9 @@ def calculate_ticks(
         ticks.append(current)
         current += step
 
-    # Round to avoid floating point precision issues
-    ticks = [round(tick, 10) for tick in ticks]
+    # Keep enough decimal places to distinguish ticks even for steps below 1e-10.
+    precision = max(10, -exponent)
+    ticks = [round(tick, precision) for tick in ticks]
 
     if below_max:
         ticks = [
