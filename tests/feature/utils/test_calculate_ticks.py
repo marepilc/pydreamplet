@@ -48,3 +48,13 @@ def test_decimal_ranges():
     ticks = calculate_ticks(0.001, 0.009, 5)
     expected = [0.002, 0.004, 0.006, 0.008]
     assert ticks == expected
+
+
+def test_ticks_preserve_small_steps_across_zero():
+    assert calculate_ticks(-5e-12, 5e-12, 5) == [-4e-12, -2e-12, 0, 2e-12, 4e-12]
+
+
+def test_below_max_with_small_steps():
+    expected = [0, 2e-12, 4e-12, 6e-12, 8e-12]
+    assert calculate_ticks(0, 9e-12, 5) == expected
+    assert calculate_ticks(0, 9e-12, 5, below_max=False) == expected + [1e-11]
